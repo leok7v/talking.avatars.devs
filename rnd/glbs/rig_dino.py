@@ -214,18 +214,23 @@ def wag(pbs):
             keyb(pbs[bn], f, rot=(0, 0, a))
 
 
-# Talk: ONLY the jaw moves (no head bob, so the mouth talks, not the
-# nose). Big clear open/close per syllable.
+# Talk: a wide jaw open (the mouth clearly opens) plus a gentle neck bob
+# so the motion reads at the full-body distance the app shows - jaw-only
+# is invisible on a small far head. The mouth now opens, so the bob reads
+# as talking, not as a bobbing nose.
 def talk(pbs):
-    syl = ((4, 22), (8, 3), (12, 15), (16, 2), (22, 26), (27, 4),
-           (33, 14), (38, 2), (44, 18), (48, 0))
+    syl = ((4, 32), (8, 5), (12, 22), (16, 4), (22, 38), (27, 6),
+           (33, 20), (38, 4), (44, 30), (48, 0))
     keyb(pbs["Jaw"], 1, rot=(0, 0, 0))
     for f, a in syl:
         keyb(pbs["Jaw"], f, rot=(a, 0, 0))
+    for f, a in ((1, 0), (6, 5), (16, -3), (26, 6), (36, -3), (46, 4),
+                 (48, 0)):
+        keyb(pbs["Neck"], f, rot=(a, 0, 0))
 
 
 make("Wag", wag, ("Head", "Neck", "Tail1", "Tail2", "Tail3"))
-make("Talk", talk, ("Jaw",))
+make("Talk", talk, ("Jaw", "Neck"))
 
 # The transplanted Jump/Run tuck every leg up above the shoulders on this
 # mesh. Scale the leg rotations right down so the legs stay low (the
