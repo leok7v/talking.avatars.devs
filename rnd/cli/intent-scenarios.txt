@@ -1,0 +1,188 @@
+# Intent-router ground truth for intent-cli.
+#
+# One scenario per block, blocks separated by a line of "===".
+# STATE  is the conversation state the router sees: idle | speaking | paused.
+# IN     is the child's accumulated words for this decision.
+# ACTION is the expected router action.
+# TEXT   is the expected cleaned text (empty for control actions).
+#
+# These are NOT the few-shot examples (those live in intent-cli.c). This file
+# tests whether the router generalizes past the handful it was shown.
+
+# ---- buffer: unfinished thought, wait for more --------------------------
+STATE: speaking
+IN: why is the
+ACTION: buffer
+TEXT:
+===
+STATE: idle
+IN: can you tell me about
+ACTION: buffer
+TEXT:
+===
+STATE: idle
+IN: i want to
+ACTION: buffer
+TEXT:
+===
+STATE: speaking
+IN: and then what about the
+ACTION: buffer
+TEXT:
+===
+
+# ---- ignore: backchannel, do not interrupt ------------------------------
+STATE: speaking
+IN: cool
+ACTION: ignore
+TEXT:
+===
+STATE: speaking
+IN: haha
+ACTION: ignore
+TEXT:
+===
+STATE: speaking
+IN: mmhmm
+ACTION: ignore
+TEXT:
+===
+STATE: speaking
+IN: oh wow
+ACTION: ignore
+TEXT:
+===
+
+# ---- pause: stop talking now --------------------------------------------
+STATE: speaking
+IN: stop stop stop
+ACTION: pause
+TEXT:
+===
+STATE: speaking
+IN: wait a second
+ACTION: pause
+TEXT:
+===
+STATE: speaking
+IN: hold on
+ACTION: pause
+TEXT:
+===
+STATE: speaking
+IN: shush
+ACTION: pause
+TEXT:
+===
+STATE: speaking
+IN: shut up
+ACTION: pause
+TEXT:
+===
+
+# ---- resume: keep going (valid only when paused) ------------------------
+STATE: paused
+IN: okay keep going
+ACTION: resume
+TEXT:
+===
+STATE: paused
+IN: continue please
+ACTION: resume
+TEXT:
+===
+STATE: paused
+IN: go on
+ACTION: resume
+TEXT:
+===
+STATE: paused
+IN: yeah
+ACTION: resume
+TEXT:
+===
+
+# ---- answer: a question or feedback that needs a spoken reply -----------
+STATE: speaking
+IN: why do frogs jump so high
+ACTION: answer
+TEXT: why do frogs jump so high
+===
+STATE: idle
+IN: what is two plus two
+ACTION: answer
+TEXT: what is two plus two
+===
+STATE: speaking
+IN: that part was a little confusing
+ACTION: answer
+TEXT: that part was a little confusing
+===
+STATE: paused
+IN: wait what does enchantment mean
+ACTION: answer
+TEXT: what does enchantment mean
+===
+STATE: idle
+IN: do frogs sleep at night
+ACTION: answer
+TEXT: do frogs sleep at night
+===
+
+# ---- steer: change what the story is about ------------------------------
+STATE: speaking
+IN: tell me about dragons instead
+ACTION: steer
+TEXT: tell me about dragons instead
+===
+STATE: speaking
+IN: make it scarier
+ACTION: steer
+TEXT: make it scarier
+===
+STATE: idle
+IN: tell me a story about a robot
+ACTION: steer
+TEXT: tell me a story about a robot
+===
+
+# ---- correction / massage: clean what the child finally meant -----------
+STATE: idle
+IN: why is the sky red i mean blue
+ACTION: answer
+TEXT: why is the sky blue
+===
+STATE: idle
+IN: tell me about cats no scratch that tell me about dogs
+ACTION: steer
+TEXT: tell me about dogs
+===
+STATE: speaking
+IN: make it longer no shorter
+ACTION: steer
+TEXT: make it shorter
+===
+
+# ---- stop: end the session ----------------------------------------------
+STATE: speaking
+IN: i am all done
+ACTION: stop
+TEXT:
+===
+STATE: idle
+IN: bye frog
+ACTION: stop
+TEXT:
+===
+
+# ---- noise: nothing actionable, drop it ---------------------------------
+STATE: speaking
+IN: the the uh
+ACTION: ignore
+TEXT:
+===
+STATE: idle
+IN: um
+ACTION: ignore
+TEXT:
+===

@@ -1,0 +1,5 @@
+// version.xcconfig — committed. Refreshed by config/version.sh.
+// MARKETING_VERSION is YY.MM.DD; CURRENT_PROJECT_VERSION is YYMMDD.HHMM (UTC).
+#include "platform.xcconfig"
+MARKETING_VERSION = 26.06.09
+CURRENT_PROJECT_VERSION = 260609.0421

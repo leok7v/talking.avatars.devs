@@ -1,0 +1,121 @@
+# Tier-2 ground truth: only the inputs that reach the model.
+#
+# Tier-0 (hard-coded phrases) already handled pause/stop/resume, and Tier-1
+# (heuristic + silence timeout) already handled incomplete buffering. So the
+# model only ever sees complete, non-control utterances and must pick
+# answer | ignore | stop, folding "steer" into answer and defaulting to
+# ignore whenever it is unsure (keep the frog talking).
+
+# ---- answer: real question / feedback -----------------------------------
+STATE: speaking
+IN: why do frogs jump so high
+ACTION: answer
+TEXT: why do frogs jump so high
+===
+STATE: idle
+IN: what is two plus two
+ACTION: answer
+TEXT: what is two plus two
+===
+STATE: speaking
+IN: that part was a little confusing
+ACTION: answer
+TEXT: that part was a little confusing
+===
+STATE: speaking
+IN: what does enchantment mean
+ACTION: answer
+TEXT: what does enchantment mean
+===
+STATE: idle
+IN: do frogs sleep at night
+ACTION: answer
+TEXT: do frogs sleep at night
+===
+
+# ---- answer: steer folded in (change the story) -------------------------
+STATE: speaking
+IN: tell me about dragons instead
+ACTION: answer
+TEXT: tell me about dragons instead
+===
+STATE: idle
+IN: tell me a story about a robot
+ACTION: answer
+TEXT: tell me a story about a robot
+===
+STATE: speaking
+IN: make it scarier
+ACTION: answer
+TEXT: make it scarier
+===
+
+# ---- answer: with spoken correction in TEXT ----------------------------
+STATE: idle
+IN: why is the sky red i mean blue
+ACTION: answer
+TEXT: why is the sky blue
+===
+STATE: speaking
+IN: make it longer no shorter
+ACTION: answer
+TEXT: make it shorter
+===
+
+# ---- ignore: backchannel ------------------------------------------------
+STATE: speaking
+IN: cool
+ACTION: ignore
+TEXT:
+===
+STATE: speaking
+IN: oh wow
+ACTION: ignore
+TEXT:
+===
+STATE: speaking
+IN: mmhmm
+ACTION: ignore
+TEXT:
+===
+STATE: speaking
+IN: haha nice
+ACTION: ignore
+TEXT:
+===
+
+# ---- ignore: unsure / gibberish defaults to ignore ----------------------
+STATE: speaking
+IN: blegh wuh buh
+ACTION: ignore
+TEXT:
+===
+STATE: idle
+IN: um
+ACTION: ignore
+TEXT:
+===
+
+# ---- ignore: a fragment that slipped past Tier-1 -> still ignore --------
+STATE: speaking
+IN: why is the
+ACTION: ignore
+TEXT:
+===
+STATE: idle
+IN: can you tell me about
+ACTION: ignore
+TEXT:
+===
+
+# ---- stop: clearly done -------------------------------------------------
+STATE: idle
+IN: bye frog
+ACTION: stop
+TEXT:
+===
+STATE: speaking
+IN: okay im finished
+ACTION: stop
+TEXT:
+===

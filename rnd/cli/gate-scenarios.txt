@@ -1,0 +1,90 @@
+# gate-cli scenarios: a child interrupts mid-story. GATE1 is the expected
+# attention verdict (Yes|No); GATE2 the expected kind (Question|Comment),
+# only meaningful when GATE1 is Yes. Distinct from the few-shot examples in
+# gate-cli.c so this measures generalization, not recall.
+#
+# Borderline cases are marked; a MISS there is calibration data, not a bug.
+
+# --- backchannel / talking along: must NOT interrupt -------------------
+
+IN: aha yes
+GATE1: No
+===
+IN: wow wow wow
+GATE1: No
+===
+IN: hahaha that is funny
+GATE1: No
+===
+IN: mhm
+GATE1: No
+===
+IN: yes
+GATE1: No
+===
+# borderline: affection toward the frog, not story material
+IN: i like froggy
+GATE1: No
+===
+# borderline: kid talking along with the story
+IN: stomp stomp stomp goes the dinosaur
+GATE1: No
+===
+IN: okay
+GATE1: No
+===
+
+# --- comments: attention, feed the story -------------------------------
+
+IN: i like dinosaurs
+GATE1: Yes
+GATE2: Comment
+===
+IN: that is a little scary
+GATE1: Yes
+GATE2: Comment
+===
+IN: the dragon is my favorite
+GATE1: Yes
+GATE2: Comment
+===
+IN: i have a dog at home too
+GATE1: Yes
+GATE2: Comment
+===
+IN: make the dinosaur green
+GATE1: Yes
+GATE2: Comment
+===
+IN: my brother max would love this
+GATE1: Yes
+GATE2: Comment
+===
+
+# --- questions: attention, soft-barge ----------------------------------
+
+IN: why is the sky blue
+GATE1: Yes
+GATE2: Question
+===
+IN: what does a t rex eat
+GATE1: Yes
+GATE2: Question
+===
+IN: what is a cave
+GATE1: Yes
+GATE2: Question
+===
+IN: can dinosaurs swim
+GATE1: Yes
+GATE2: Question
+===
+IN: how big is the dinosaur
+GATE1: Yes
+GATE2: Question
+===
+# reclassified after round 1: both models said No, and resume IS the
+# right outcome — the answer to "what happens next" is the story itself
+IN: what happens next
+GATE1: No
+===

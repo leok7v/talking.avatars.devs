@@ -1,0 +1,25 @@
+- [User: Leo, preferred register](user-leo.md) - name, tone, writing preferences (replace with your own user identity if not Leo)
+- [No Co-Authored-By in commits](no-coauthored-by.md) - Leo opts out of AI co-author trailers
+- [Commit directly to main, never branch](feedback-commit-to-main.md) - solo repo, no feature branches or PRs; commit straight to main
+- [Commit locally, ask before pushing](feedback-ask-before-push.md) - commit freely; never `git push` without asking first, each time
+- [./tmp convention](tmp-convention.md) - project-local scratch/log dir, prefer over /tmp
+- [Windows checkout breaks the symlinks](windows-symlinks.md) - Parallels share turns git symlinks into deleted+.lnk; read .agents/ directly; never git add -A here
+- [Evolve, don't ask](feedback-evolve-not-ask.md) - when uncertain, think first and ship a creative judgment call; reserve questions for irreversible decisions only
+- [Hunt for similar bugs](feedback-hunt-similar-bugs.md) - bugs cluster; after fixing one, name the pattern and grep-hunt for siblings in widening rings before declaring resolved
+- [Always git status before git add -A](feedback-git-status-before-add.md) - never blind-sweep with `git add -A && git commit`; user may have dropped files in cwd between turns and the commit message will lie about the actual change set
+- [Keep comments minimal — no handholding](feedback-minimal-comments.md) - Leo reads code; default to zero comments, no WHAT-narration or rationale paragraphs; stricter than WHY-only
+- [Most commits are dev, not shipping](feedback-ship-vs-dev.md) - don't frame routine commits/pushes as "shipping"; reserve ship/release language for real releases; commit messages stay plainly descriptive
+- [No guard anywhere, including init?](feedback-no-guard-even-init.md) - even failable init? uses `if let ... else { return nil }`, not guard; overrides the sese "init? is the only exception" note
+- [Swift headless gate + SourceKit-LSP config](swift-gate-and-lsp.md) - app can't run in sandbox; whole-module swiftc typecheck (both platforms, bridge.h) is the gate; buildServer.json silences editor false errors
+- [CARDINAL RULES (HARD)](cardinal-rules.md) - non-negotiable rules with WRONG/RIGHT examples + pre-save self-check; READ THIS FIRST before any source edit
+- [How to write skills and memory (HARD)](doc-style.md) - ASCII-only, hard imperative, front-loaded, concise; the house style for authoring these files; read before editing any skill or memory
+- [Coding philosophy - why the rules exist](coding-philosophy.md) - Dijkstra/Hoare reasoning, side-by-side diffs, decomposition; the WHY behind the cardinal rules
+- [Single-exit discipline](single-exit-discipline.md) - single-exit is creative, not mechanical; never invent a `bool ok` flag to satisfy it
+- [Language style defaults](project-style.md) - multi-language rules; priority is match existing code; canonical Swift/C idioms inside
+- [Dependency discipline - supply-chain axis](dependency-discipline.md) - every transitive dep multiplies defect / CVE risk across the tree; default is "no new dependency" until proven otherwise
+- [STT engine pick by device](stt-engine-by-device.md) - hardware truths + SDK gotchas behind the SpeechTranscriber/DictationTranscriber fallback (locale-supported-yet-install-refused, deaf-without-preset, per-engine re-arm); architecture in talk-intent
+- [macOS echo cancellation constraints](macos-echo-cancellation.md) - VPIO cancels only its own engine's output; single-engine VP crashes -10875 on asymmetric mic/speaker; two-engine + word guard is the macOS path
+- [Talk.swift speech-stack intent](talk-intent.md) - layered stack, hook seam, audio/STT invariants; read BEFORE touching Talk/Listener/Playback/AudioTopology
+- [Sibling source repos](sibling-source-repos.md) - ../kittens.cpu is the C TTS upstream (port memory/perf diffs); ../duplex.dialog.swift is the working macOS AEC reference
+- [App/Dino design intent](dino-intent.md) - dino overlay: C++ metal-cpp renderer behind dino.h C ABI; mtl.cc is the single impl TU (now incl. QuartzCore); asset ships pre-massaged via rnd/dino/massage-glb.py
+- [Hunyuan3D-2.1 shape-gen local on M3/MPS](hunyuan3d-local-mps.md) - image->mesh works locally (shape only; texture is CUDA-locked); Brainkeys Mac fork + pymeshlab gotcha + timings; output feeds the Blender rig-transplant

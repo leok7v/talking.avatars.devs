@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Talking Frog privacy policy: on-device speech and AI, no data collection, no tracking, no accounts.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://leok7v.github.io/talking.frog/privacy.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Talking Frog">
+    <meta property="og:url" content="https://leok7v.github.io/talking.frog/privacy.html">
+    <meta property="og:title" content="Privacy Policy — Talking Frog">
+    <meta property="og:description" content="On-device speech and AI. No data collection, no tracking, no accounts.">
+    <title>Privacy Policy — Talking Frog</title>
+    <script>
+        (function(){
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme:dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 22%27><rect width=%2722%27 height=%2722%27 rx=%275%27 fill=%27%2322c55e%27/><text x=%2711%27 y=%2717%27 font-size=%2714%27 text-anchor=%27middle%27>🐸</text></svg>">
+    <style>
+        :root { --bg:#f5f5f7; --bg2:#fff; --text:#1d1d1f; --text2:#6e6e73; --accent:#1a8f3c; --border:rgba(0,0,0,0.08); --shadow2:0 2px 8px rgba(0,0,0,0.06); }
+        :root.dark { --bg:#000; --bg2:#1c1c1e; --text:#f5f5f7; --text2:#86868b; --accent:#30d158; --border:rgba(255,255,255,0.08); --shadow2:0 2px 8px rgba(0,0,0,0.3); }
+        *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; -webkit-font-smoothing:antialiased; }
+        nav { position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 24px; height:52px; background:rgba(245,245,247,0.72); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid var(--border); gap:12px; }
+        :root.dark nav { background:rgba(0,0,0,0.72); }
+        .nav-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); flex:1; }
+        .nav-brand span { font-size:20px; font-weight:700; letter-spacing:-0.4px; background:linear-gradient(90deg,#4ade80,#22c55e 45%,#a3e635); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        #theme-toggle { background:var(--bg2); border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow2); padding:6px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+        #theme-toggle .glyph { font-size:18px; line-height:1; color:var(--text); font-style:normal; }
+        .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 18px; border-radius:980px; font-size:14px; font-weight:500; text-decoration:none; cursor:pointer; border:none; }
+        .btn:hover { opacity:0.82; }
+        .btn-secondary { background:var(--bg2); color:var(--text); border:1px solid var(--border); box-shadow:var(--shadow2); }
+        .page-wrap { max-width:720px; margin:0 auto; padding:64px 24px 96px; }
+        .page-wrap h1 { font-size:clamp(28px,5vw,48px); font-weight:700; letter-spacing:-1px; margin-bottom:12px; }
+        .page-lead { font-size:18px; color:var(--text2); line-height:1.6; margin-bottom:24px; }
+        .badge-updated { display:inline-block; font-size:12px; color:var(--text2); margin-bottom:40px; }
+        .page-wrap h2 { font-size:22px; font-weight:700; letter-spacing:-0.3px; margin:40px 0 12px; color:var(--text); }
+        .page-wrap p { font-size:16px; color:var(--text2); line-height:1.7; margin-bottom:14px; }
+        .page-wrap ul { list-style:none; margin:0 0 14px; padding:0; }
+        .page-wrap ul li { font-size:16px; color:var(--text2); line-height:1.7; padding:3px 0 3px 20px; position:relative; }
+        .page-wrap ul li::before { content:"·"; position:absolute; left:6px; color:var(--accent); font-weight:700; }
+        .contact-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+        footer { background:var(--bg2); border-top:1px solid var(--border); padding:40px 24px; text-align:center; }
+        .footer-links { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-bottom:20px; }
+        .footer-links a { font-size:14px; color:var(--accent); text-decoration:none; }
+        footer p { font-size:12px; color:var(--text2); }
+        code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.92em; background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:1px 5px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a class="nav-brand" href="index.html">
+        <svg width="26" height="26" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="22" height="22" rx="5" fill="#22c55e"/>
+            <text x="11" y="17" font-size="14" text-anchor="middle">🐸</text>
+        </svg>
+        <span>Talking Frog</span>
+    </a>
+    <button id="theme-toggle" title="Switch theme"><i class="glyph">&#x25D1;</i></button>
+</nav>
+
+<div class="page-wrap">
+    <h1>Privacy Policy</h1>
+    <p class="page-lead">Talking Frog does not collect, store, or transmit any personal information. You talk to a frog; the talking stays on your device.</p>
+    <span class="badge-updated">Effective June 2026</span>
+
+    <h2>What we collect</h2>
+    <p>Nothing. Talking Frog has no analytics, crash reporters, advertising identifiers, or user accounts. There is no backend and no database of users.</p>
+
+    <h2>Microphone and speech</h2>
+    <p>The microphone is used only so the frog can hear your questions while a conversation is active. Your speech is converted to text <strong>on your device</strong> using Apple's on-device speech recognition. That audio is not recorded, saved, or transmitted, and the frog's spoken replies are generated on-device by a local AI model.</p>
+
+    <h2>What stays on your device</h2>
+    <p>Your conversation, the age you choose, and every setting stay on your device. The app does not phone home and sends no telemetry. When you delete the app, all of it is gone.</p>
+
+    <h2>Network access</h2>
+    <p>The only time Talking Frog uses the network is a one-time download of its AI "brain" model over HTTPS from a public host, on first run. After that the app works fully offline and makes no further network requests. We do not see, log, or proxy this download.</p>
+
+    <h2>Permissions</h2>
+    <p>Talking Frog requests access only to:</p>
+    <ul>
+        <li>Microphone — to hear your questions during a conversation.</li>
+        <li>Speech recognition — performed on-device.</li>
+        <li>Outbound HTTPS — for the one-time model download described above.</li>
+    </ul>
+    <p>The app never requests your camera, contacts, location, or photo library.</p>
+
+    <h2>Children's privacy</h2>
+    <p>Talking Frog is meant to be kind and kid-friendly, and it collects no information from anyone — including children. It is an AI toy that can be wrong or surprising, so an adult should supervise young children while they use it.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes materially, we will update the effective date above. Continued use after a change constitutes acceptance of the new policy.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy? Reach out through the support link on the app's App Store product page.</p>
+</div>
+
+<footer>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+    </div>
+    <p>&copy; 2026 Talking Frog &middot; Dmitry &ldquo;Leo&rdquo; Kuznetsov</p>
+</footer>
+
+<script>
+    var root = document.documentElement;
+    function isDark() { return root.classList.contains('dark'); }
+    function updateToggle() {
+        var btn = document.getElementById('theme-toggle');
+        btn.title = 'Switch to ' + (isDark() ? 'light' : 'dark') + ' mode';
+        btn.querySelector('.glyph').textContent = isDark() ? '◐' : '◑';
+    }
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        root.classList.toggle('dark');
+        localStorage.setItem('theme', isDark() ? 'dark' : 'light');
+        updateToggle();
+    });
+    updateToggle();
+</script>
+</body>
+</html>

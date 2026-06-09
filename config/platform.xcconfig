@@ -1,0 +1,7 @@
+// platform.xcconfig — committed, hand-maintained. Per-platform source
+// membership for the one multiplatform target: Name-iOS.swift compiles
+// only for iOS, Name-macOS.swift only for macOS. The headless gate
+// mirrors these patterns (see .agents/memory/swift-gate-and-lsp.md).
+EXCLUDED_SOURCE_FILE_NAMES[sdk=iphoneos*] = *-macOS.swift
+EXCLUDED_SOURCE_FILE_NAMES[sdk=iphonesimulator*] = *-macOS.swift
+EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*] = *-iOS.swift

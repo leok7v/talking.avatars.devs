@@ -1,0 +1,22 @@
+# AGENT IGNORE - exclude from AI agent context loading.
+# Same syntax as .gitignore. Each line is a path or glob pattern.
+# All tool-specific ignore files (.claudeignore, .geminiignore,
+# .cursorignore, .aiderignore) are symlinks to this file - one
+# source of truth for what agents should not auto-load.
+
+# Documentation samples and rendered artefacts: kept in git for
+# humans browsing the repo, but agents should not pull them into
+# context (they're large, redundant with the .agents/skills/* sources,
+# and would crowd out the actual discipline files).
+docs/
+
+# Vendored metal-cpp single-header C++ library (~2.9M across 137 headers).
+# Upstream third-party code, not ours to review; would crowd out our source.
+vendor/metal-cpp/
+
+# Large, stable, third-party-derived phonemizer table; in good shape, not
+# under active review - skip even when ingesting *.c.
+tts/phonemizer.c
+
+# Research/experiment scratch (CLIs, prompt banks, eval dumps) - not app code.
+rnd/
