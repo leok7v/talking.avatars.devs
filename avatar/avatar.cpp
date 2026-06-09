@@ -258,7 +258,7 @@ static bool load_skin(const cgltf_data * g, struct avatar * d) {
     if (ok) {
         for (size_t j = 0; j < skin->joints_count; j++) {
             d->joints.push_back(int32_t(skin->joints[j] - g->nodes));
-            float m[16];
+            float m[16] = {0}; // cgltf fills via out-param; init keeps the analyzer sound
             cgltf_accessor_read_float(inv, j, m, 16);
             simd_float4x4 mat;
             for (int c = 0; c < 4; c++) {

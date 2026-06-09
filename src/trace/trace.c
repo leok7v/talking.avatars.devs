@@ -5,6 +5,7 @@
 
 #include "trace/trace.h"
 
+#include <assert.h>
 #include <locale.h>
 #include <stdatomic.h>
 #include <stdio.h>
@@ -93,15 +94,11 @@ enum trace_level trace_min_level(void) {
                                                   memory_order_acquire);
 }
 
-static const char * trace_level_prefix(enum trace_level lvl) {
-    const char * r = "?????";
-    switch (lvl) {
-        case trace_level_debug: r = "DEBUG"; break;
-        case trace_level_info:  r = "INFO "; break;
-        case trace_level_warn:  r = "WARN "; break;
-        case trace_level_error: r = "ERROR"; break;
-    }
-    return r;
+static const char * trace_level_prefix(enum trace_level level) {
+    static const char * names[] = { "DEBUG", "INFO ", "WARN ", "ERROR" };
+    static const int n  = (int)(sizeof(names) / sizeof(names[0]));
+    const int ix = (int)level - (int)trace_level_debug;
+    return 0 <= ix && ix < n ? names[ix] : "?????";
 }
 
 void _trace_(enum trace_level level,
@@ -147,6 +144,7 @@ void _trace_(enum trace_level level,
     if ((int)level >= atomic_load_explicit(&g_trace_min_level,
                                            memory_order_acquire)) {
         const char * msg = (e->message != NULL) ? e->message : "";
+        assert(e->message != NULL || e->message_n == 0); // n>0 only set with message
         fprintf(stderr, "%8.3f [%.1s] %s:%d %s %s",
                 e->timestamp, trace_level_prefix(level),
                 e->file, e->line, e->function,

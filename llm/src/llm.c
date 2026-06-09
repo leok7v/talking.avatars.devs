@@ -2432,10 +2432,11 @@ static int llm_init_tokenizer(struct llm * l) {
     if (!ok) {
         trace(error, "tokenizer load failed");
     } else {
+/*
         const char * act_name =
             l->cfg.activation == BN_ACT_RELU2 ? "ReLU^2" :
             l->cfg.activation == BN_ACT_GELU  ? "GELU"   : "SiLU";
-/*
+        (void)act_name; // read only by the commented-out probe trace below
         trace(info, "arch=%d arch_activation=%s rope_theta=%.1f rms_eps=%.2e "
                  "head_dim=%u qk_norm=%d post_attn=%d post_ffn=%d embed_scale=%.3f "
                  "swin=%u bos=%d eos=%d",
