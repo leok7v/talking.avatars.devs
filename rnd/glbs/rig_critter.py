@@ -178,6 +178,9 @@ def idle(pb):
         key(pb["Body"], f, loc=(0, dz * B, 0))
     for f, a in ((1, 0), (16, 2.0), (32, -1.5), (48, 0)):
         key(pb["Head"], f, rot=(a, 0, 0))
+    # gentle left-right rock (roll about the up axis of the Body bone)
+    for f, a in ((1, 0), (12, 3), (24, 0), (36, -3), (48, 0)):
+        key(pb["Body"], f, rot=(0, a, 0))
 
 
 def talk(pb):

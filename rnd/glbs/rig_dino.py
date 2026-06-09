@@ -131,14 +131,14 @@ bpy.ops.object.parent_set(type="ARMATURE_AUTO")
 print("bound", len(mesh.vertex_groups), "groups; clips",
       [a.name for a in bpy.data.actions])
 
-# Attack is unused - drop the transplanted action and any NLA strip so it
-# never reaches the GLB.
+# Drop the transplanted Attack (unused) and Idle (it is static - we author
+# a livelier one below), with their NLA strips.
 for a in list(bpy.data.actions):
-    if a.name == "Attack":
+    if a.name in ("Attack", "Idle"):
         bpy.data.actions.remove(a)
 if arm.animation_data:
     for tr in list(arm.animation_data.nla_tracks):
-        if tr.name == "Attack":
+        if tr.name in ("Attack", "Idle"):
             arm.animation_data.nla_tracks.remove(tr)
 
 import math
@@ -193,6 +193,21 @@ def wag(pbs):
             keyb(pbs[bn], f, rot=(0, 0, a))
 
 
+# A gentle idle: slow head/neck sway, a soft tail drift, and a tiny
+# left-right rock so the dino is never frozen.
+def idle(pbs):
+    for f, a in ((1, 0), (16, 1.5), (32, -1.0), (48, 0)):
+        keyb(pbs["Head"], f, rot=(a, 0, 0))
+    for f, a in ((1, 0), (16, 1.0), (32, -0.8), (48, 0)):
+        keyb(pbs["Neck"], f, rot=(a, 0, 0))
+    for bn in ("Tail1", "Tail2", "Tail3"):
+        for f, a in ((1, 0), (12, 4), (24, 0), (36, -4), (48, 0)):
+            keyb(pbs[bn], f, rot=(0, 0, a))
+    for f, a in ((1, 0), (12, 2), (24, 0), (36, -2), (48, 0)):
+        keyb(pbs["Body"], f, rot=(0, a, 0))
+
+
+make("Idle", idle, ("Head", "Neck", "Body", "Tail1", "Tail2", "Tail3"))
 make("Wag", wag, ("Head", "Neck", "Tail1", "Tail2", "Tail3"))
 
 # The transplanted Jump/Run tuck every leg up above the shoulders on this
