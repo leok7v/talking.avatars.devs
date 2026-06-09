@@ -133,41 +133,10 @@ print("bound", len(mesh.vertex_groups), "groups; clips",
 
 import math
 from mathutils import Euler, Vector
-import numpy as np
 
-# Add a Jaw bone at the snout and weight the lower jaw, so the dino can
-# open its mouth for a real Talk (the transplanted rig has none).
-Vw = np.array([list(mesh.matrix_world @ v.co) for v in mesh.data.vertices])
-glo, ghi = Vw.min(0), Vw.max(0)
-gext = ghi - glo
-headz = (arm.matrix_world @ arm.data.bones["Head"].head_local).z
-snout = (Vw[:, 2] > headz - 0.18 * gext[2]) & \
-        (Vw[:, 1] < glo[1] + 0.40 * gext[1])
-mouth_z = float(np.median(Vw[snout, 2]))
-jhead = Vector((0.0, float(np.percentile(Vw[snout, 1], 55)), mouth_z))
-jtail = Vector((0.0, glo[1] + 0.02 * gext[1], mouth_z - 0.05 * gext[2]))
-inv = arm.matrix_world.inverted()
-bpy.context.view_layer.objects.active = arm
-bpy.ops.object.mode_set(mode="EDIT")
-jb = arm.data.edit_bones.new("Jaw")
-jb.head = inv @ jhead
-jb.tail = inv @ jtail
-jb.parent = arm.data.edit_bones["Head"]
-bpy.ops.object.mode_set(mode="OBJECT")
-jvg = mesh.vertex_groups.new(name="Jaw")
-for vi in range(len(Vw)):
-    if snout[vi] and Vw[vi, 2] < mouth_z + 0.02 * gext[2]:
-        depth = (mouth_z - Vw[vi, 2]) / (0.10 * gext[2])
-        w = 0.85 * max(0.0, min(1.0, depth + 0.3))
-        if w > 0:
-            v = mesh.data.vertices[vi]
-            others = [(g.group, g.weight) for g in v.groups]
-            osum = sum(x for _, x in others)
-            scale = (1.0 - w) / osum if osum > 1e-6 else 0.0
-            for gi, ow in others:
-                mesh.vertex_groups[gi].add([vi], ow * scale, "REPLACE")
-            jvg.add([vi], w, "REPLACE")
-print("added Jaw + weighted lower jaw")
+# No Talk/jaw for the dino: a jaw bound onto this small sauropod head
+# deformed the snout wrong (unusable), so the dino simply has no mouth
+# animation - it gets Wag (head/neck bob + tail swish) instead.
 
 
 def keyb(pb, frame, rot=None, loc=None):
@@ -214,23 +183,7 @@ def wag(pbs):
             keyb(pbs[bn], f, rot=(0, 0, a))
 
 
-# Talk: a wide jaw open (the mouth clearly opens) plus a gentle neck bob
-# so the motion reads at the full-body distance the app shows - jaw-only
-# is invisible on a small far head. The mouth now opens, so the bob reads
-# as talking, not as a bobbing nose.
-def talk(pbs):
-    syl = ((4, 32), (8, 5), (12, 22), (16, 4), (22, 38), (27, 6),
-           (33, 20), (38, 4), (44, 30), (48, 0))
-    keyb(pbs["Jaw"], 1, rot=(0, 0, 0))
-    for f, a in syl:
-        keyb(pbs["Jaw"], f, rot=(a, 0, 0))
-    for f, a in ((1, 0), (6, 5), (16, -3), (26, 6), (36, -3), (46, 4),
-                 (48, 0)):
-        keyb(pbs["Neck"], f, rot=(a, 0, 0))
-
-
 make("Wag", wag, ("Head", "Neck", "Tail1", "Tail2", "Tail3"))
-make("Talk", talk, ("Jaw", "Neck"))
 
 # The transplanted Jump/Run tuck every leg up above the shoulders on this
 # mesh. Scale the leg rotations right down so the legs stay low (the
