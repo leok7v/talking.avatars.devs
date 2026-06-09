@@ -131,6 +131,16 @@ bpy.ops.object.parent_set(type="ARMATURE_AUTO")
 print("bound", len(mesh.vertex_groups), "groups; clips",
       [a.name for a in bpy.data.actions])
 
+# Attack is unused - drop the transplanted action and any NLA strip so it
+# never reaches the GLB.
+for a in list(bpy.data.actions):
+    if a.name == "Attack":
+        bpy.data.actions.remove(a)
+if arm.animation_data:
+    for tr in list(arm.animation_data.nla_tracks):
+        if tr.name == "Attack":
+            arm.animation_data.nla_tracks.remove(tr)
+
 import math
 from mathutils import Euler, Vector
 
